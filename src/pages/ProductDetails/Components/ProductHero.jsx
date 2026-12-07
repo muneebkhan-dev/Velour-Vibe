@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import { useParams } from "react-router-dom"
 import { useProducts } from "../../../context/ProductContext"
 import { CartContext } from "../../../context/CartContext"
+import Breadcrumb from "../../../Components/Breadcrumb"
 
 const ProductHero = () => {
   const { id } = useParams()
@@ -91,6 +92,11 @@ const ProductHero = () => {
 
   return (
     <section className='relative pb-10'>
+      {/* <Breadcrumb
+        category={singleProduct.category}
+        gender={singleProduct.gender}
+        productName={singleProduct.name || singleProduct.title}
+      /> */}
       <div className='max-w-7xl w-full flex flex-col lg:flex-row gap-8 lg:gap-12 mx-auto px-4 sm:px-6 lg:px-10'>
         <div className='w-full lg:w-1/2 flex gap-3 sm:gap-4 items-start'>
           {images.length > 1 && (
