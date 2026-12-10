@@ -2,6 +2,9 @@ import React from "react"
 import Rating from "./Rating"
 import { Link, useLocation } from "react-router-dom"
 
+
+const VALID_SECTIONS = ["shop", "onsale", "newarrivals", "brands"] 
+
 const slugify = (text = "") =>
   String(text)
     .toLowerCase()
@@ -15,15 +18,12 @@ const ProductCard = ({ product }) => {
   const imageSrc =
     product.images?.[1] || product.images?.[0] || product.thumbnail || ""
 
-  // Jis page se click hua (agar Home '/' hai toh '/shop' base lein)
-  const basePath =
-    location.pathname === "/" ? "/shop" : location.pathname.replace(/\/$/, "")
+ const firstSegment = location.pathname.split("/").filter(Boolean)[0]?.toLowerCase()
+  const basePath = VALID_SECTIONS.includes(firstSegment) ? `/${firstSegment}` : "/shop"
 
-  // Category / gender slug (e.g. men, female)
   const rawCategory = product.gender || product.category || ""
   const categorySlug = slugify(rawCategory)
 
-  // Agar basePath me pehle se category nahi hai toh URL me category bhi jor dein
   const hasCategoryInPath =
     categorySlug && basePath.toLowerCase().includes(`/${categorySlug}`)
 
@@ -32,7 +32,6 @@ const ProductCard = ({ product }) => {
 
   const productSlug = slugify(product.title || product.name || `item-${product.id}`)
 
-  // Example URL: /shop/men/classic-t-shirt/12  ya  /onsale/female/summer-dress/5
   const productUrl = `${basePath}${categorySegment}/${productSlug}/${product.id}`
 
   return (

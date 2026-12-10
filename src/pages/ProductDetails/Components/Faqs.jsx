@@ -8,19 +8,15 @@ const FAQTab = () => {
   const { products, loading, error } = useProducts();
   const singleProduct = products.find((p) => String(p.id) === String(id));
 
-  // State yeh track karegi ke konsa FAQ open hai (null matlab sab band hain)
   const [openIndex, setOpenIndex] = useState(null);
 
-  // Toggle function jo click par index set ya close karega
   const toggleFAQ = (index) => {
     if (openIndex === index) {
-      setOpenIndex(null); // Agar wahi dobara click kiya toh band ho jaye
     } else {
-      setOpenIndex(index); // Naya open ho jaye
+      setOpenIndex(index);
     }
   };
 
-  // Agar product abhi load nahi hua toh crash hone se bachne ke liye safe check
   if (!singleProduct) return null;
 
   return (
@@ -43,7 +39,6 @@ const FAQTab = () => {
 
         <div className='mx-auto max-w-4xl space-y-4'>
           
-          {/* FAQ Item 1: Delivery */}
           <div className='group rounded-2xl border border-gray-200 bg-white p-5 md:p-6 transition duration-300 hover:border-[#00D0B0]/40 hover:shadow-md'>
             <button 
               onClick={() => toggleFAQ(0)}
@@ -56,7 +51,6 @@ const FAQTab = () => {
                 <h4 className='text-base md:text-lg font-semibold text-[#0F0B33]'>
                   How long does delivery take?
                 </h4>
-                {/* Condition: Agar openIndex 0 hai toh answer show hoga */}
                 {openIndex === 0 && (
                   <p className='mt-2 text-sm leading-6 text-gray-500 animate-fadeIn'>
                     {singleProduct.shippingInformation}.
@@ -71,7 +65,6 @@ const FAQTab = () => {
             </button>
           </div>
 
-          {/* FAQ Item 2: Return Policy */}
           <div className='group rounded-2xl border border-gray-200 bg-white p-5 md:p-6 transition duration-300 hover:border-[#00D0B0]/40 hover:shadow-md'>
             <button 
               onClick={() => toggleFAQ(1)}
@@ -98,7 +91,6 @@ const FAQTab = () => {
             </button>
           </div>
 
-          {/* FAQ Item 3: Warranty */}
           <div className='group rounded-2xl border border-gray-200 bg-white p-5 md:p-6 transition duration-300 hover:border-[#00D0B0]/40 hover:shadow-md'>
             <button 
               onClick={() => toggleFAQ(2)}
@@ -125,7 +117,6 @@ const FAQTab = () => {
             </button>
           </div>
 
-          {/* FAQ Item 4: Cash on Delivery */}
           <div className='group rounded-2xl border border-gray-200 bg-white p-5 md:p-6 transition duration-300 hover:border-[#00D0B0]/40 hover:shadow-md'>
             <button 
               onClick={() => toggleFAQ(3)}
