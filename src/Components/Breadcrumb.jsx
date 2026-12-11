@@ -13,7 +13,12 @@ const SECTION_LABELS = {
 const formatGender = (raw = "") => {
   const val = String(raw).trim().toLowerCase()
   if (!val) return null
-  if (val.includes("female") || val.includes("women") || val.includes("woman") || val.includes("ladies")) {
+  if (
+    val.includes("female") ||
+    val.includes("women") ||
+    val.includes("woman") ||
+    val.includes("ladies")
+  ) {
     return { label: "Female", slug: "female" }
   }
   if (val.includes("men") || val.includes("man") || val.includes("male")) {
@@ -39,18 +44,28 @@ const Breadcrumb = ({ category = "", gender = "", currentPage = "" }) => {
 
   if (first === "cart") {
     return (
-      <section className="relative py-5 md:py-10">
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
-          <ul className="flex items-center gap-2 sm:gap-3 md:gap-4 flex-wrap">
-            <li className="font-dm text-gray-400 text-sm sm:text-base">
-              <Link to="/" className="hover:text-gray-700 transition-colors">Home</Link>
+      <section className='relative py-5 md:py-10'>
+        <div className='max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 lg:px-10'>
+          <ul className='flex items-center gap-2 sm:gap-3 md:gap-4 flex-wrap'>
+            <li className='font-dm text-gray-400 text-sm sm:text-base'>
+              <Link to='/' className='hover:text-gray-700 transition-colors'>
+                Home
+              </Link>
             </li>
-            <IoIosArrowForward className="text-gray-500 shrink-0" />
-            <li className="font-dm text-gray-400 text-sm sm:text-base">
-              <Link to="/shop" className="hover:text-gray-700 transition-colors">Shop</Link>
+            <IoIosArrowForward className='text-gray-500 shrink-0' />
+            <li className='font-dm text-gray-400 text-sm sm:text-base'>
+              <Link
+                to='/shop'
+                className='hover:text-gray-700 transition-colors'
+              >
+                Shop
+              </Link>
             </li>
-            <IoIosArrowForward className="text-gray-500 shrink-0" />
-            <li aria-current="page" className="font-dm text-sm sm:text-base font-medium text-gray-900">
+            <IoIosArrowForward className='text-gray-500 shrink-0' />
+            <li
+              aria-current='page'
+              className='font-dm text-sm sm:text-base font-medium text-gray-900'
+            >
               Shopping Cart
             </li>
           </ul>
@@ -62,7 +77,6 @@ const Breadcrumb = ({ category = "", gender = "", currentPage = "" }) => {
   const secondGender = formatGender(segments[1])
   const propGender = formatGender(gender) || formatGender(category)
   const activeGender = secondGender || propGender
-
 
   let activeLabel = currentPage
   if (!activeLabel) {
@@ -83,24 +97,30 @@ const Breadcrumb = ({ category = "", gender = "", currentPage = "" }) => {
   const isGenderRoot = segments.length === 2 && Boolean(secondGender)
 
   return (
-    <section className="relative py-5 md:py-10">
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
-        <ul className="flex items-center gap-2 sm:gap-3 md:gap-4 flex-wrap">
-          <li className="font-dm text-gray-400 text-sm sm:text-base">
-            <Link to="/" className="hover:text-gray-700 transition-colors">
+    <section className='relative py-5 md:py-10'>
+      <div className='max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-8 lg:px-10'>
+        <ul className='flex items-center gap-2 sm:gap-3 md:gap-4 flex-wrap'>
+          <li className='font-dm text-gray-400 text-sm sm:text-base'>
+            <Link to='/' className='hover:text-gray-700 transition-colors'>
               Home
             </Link>
           </li>
 
-          <IoIosArrowForward className="text-gray-500 shrink-0" />
+          <IoIosArrowForward className='text-gray-500 shrink-0' />
 
           {isCollectionRoot ? (
-            <li aria-current="page" className="font-dm text-sm sm:text-base font-medium text-gray-900">
+            <li
+              aria-current='page'
+              className='font-dm text-sm sm:text-base font-medium text-gray-900'
+            >
               {sectionLabel}
             </li>
           ) : (
-            <li className="font-dm text-gray-400 text-sm sm:text-base">
-              <Link to={sectionPath} className="hover:text-gray-700 transition-colors">
+            <li className='font-dm text-gray-400 text-sm sm:text-base'>
+              <Link
+                to={sectionPath}
+                className='hover:text-gray-700 transition-colors'
+              >
                 {sectionLabel}
               </Link>
             </li>
@@ -108,16 +128,19 @@ const Breadcrumb = ({ category = "", gender = "", currentPage = "" }) => {
 
           {activeGender && !isCollectionRoot && (
             <>
-              <IoIosArrowForward className="text-gray-500 shrink-0" />
+              <IoIosArrowForward className='text-gray-500 shrink-0' />
               {isGenderRoot ? (
-                <li aria-current="page" className="font-dm text-sm sm:text-base font-medium text-gray-900">
+                <li
+                  aria-current='page'
+                  className='font-dm text-sm sm:text-base font-medium text-gray-900'
+                >
                   {activeGender.label}
                 </li>
               ) : (
-                <li className="font-dm text-gray-400 text-sm sm:text-base">
+                <li className='font-dm text-gray-400 text-sm sm:text-base'>
                   <Link
                     to={`${sectionPath}/${activeGender.slug}`}
-                    className="hover:text-gray-700 transition-colors"
+                    className='hover:text-gray-700 transition-colors'
                   >
                     {activeGender.label}
                   </Link>
@@ -128,8 +151,11 @@ const Breadcrumb = ({ category = "", gender = "", currentPage = "" }) => {
 
           {!isCollectionRoot && !isGenderRoot && (
             <>
-              <IoIosArrowForward className="text-gray-500 shrink-0" />
-              <li aria-current="page" className="font-dm text-sm sm:text-base font-medium text-gray-900">
+              <IoIosArrowForward className='text-gray-500 shrink-0' />
+              <li
+                aria-current='page'
+                className='font-dm text-sm sm:text-base font-medium text-gray-900'
+              >
                 {activeLabel}
               </li>
             </>
