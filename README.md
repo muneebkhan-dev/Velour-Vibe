@@ -1,16 +1,58 @@
-# React + Vite
+# 🛍️ Velour.co
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive frontend e-commerce web application built with **React**, **JavaScript**, and **Tailwind CSS**. Designed to deliver a clean and intuitive online shopping experience across desktop and mobile devices.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Current Features
+- **Responsive Layout:** Fully optimized for mobile, tablet, and desktop screens.
+- **Home & Product Showcase:** Clean hero section and structured product display grids.
+- **Product Details View:** Dedicated product view displaying images, pricing, sizes, and descriptions.
+- **Shopping Cart Functionality:** Add/remove items, adjust quantities, and view real-time cart totals.
+- **Modern UI/UX:** Smooth hover states, clean typography, and user-friendly navigation.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚧 In Progress / Upcoming Features
+- **Product Filtering:** Filter products by category, price range, and attributes.
+- **Brands Page:** Dedicated showcase section for featured clothing brands.
+- **Customer Reviews Slider:** Interactive carousel displaying customer feedback and ratings.
+- **Footer Section & UI Polish:** Complete site footer with quick links, newsletter layout, and minor visual refinements.
+- **Future Backend Integration:** Planned expansion for user authentication, database storage, and order management.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+- **Frontend:** React.js, JavaScript (ES6+)
+- **Styling:** Tailwind CSS
+- **Build Tool:** Vite
+- **Deployment:** Netlify / GitHub
+
+---
+
+## 🚀 Getting Started (Run Locally)
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/your-repo-name.git
+   ```
+2. **Navigate to the project folder:**
+   ```bash
+   cd your-repo-name
+   ```
+3. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## 👨‍💻 Author
+**Muhammad Muneeb Khan**  
+- LinkedIn: https://www.linkedin.com/in/muneebkhan-dev  
+- GitHub: https://github.com/muneebkhan-dev
