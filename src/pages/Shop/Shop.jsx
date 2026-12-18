@@ -7,10 +7,11 @@ import Breadcrumb from "../../Components/Breadcrumb"
 import { useProducts } from "../../context/ProductContext"
 
 const Shop = () => {
-  const { products, loading, error } = useProducts();
+  const { products, loading, error } = useProducts()
 
-  console.log(products)
+  const [selectedCategories, setSelectedCategories] = useState([]);
 
+  const categories = products.categories
 
   return (
     <>
@@ -25,49 +26,19 @@ const Shop = () => {
               </div>
               <div className='py-5 border-b border-gray-200'>
                 <div className='flex flex-col gap-4'>
-                  <div className='flex items-center justify-between'>
-                    <span className='font-dm text-sm text-gray-600'>
-                      T-Shirts
-                    </span>
-                    <IoIosArrowForward className='text-gray-400 size-4' />
-                  </div>
-                  <div className='flex items-center justify-between'>
-                    <span className='font-dm text-sm text-gray-600'>
-                      Shirts
-                    </span>
-                    <IoIosArrowForward className='text-gray-400 size-4' />
-                  </div>
-                  <div className='flex items-center justify-between'>
-                    <span className='font-dm text-sm text-gray-600'>Jeans</span>
-                    <IoIosArrowForward className='text-gray-400 size-4' />
-                  </div>
-                  <div className='flex items-center justify-between'>
-                    <span className='font-dm text-sm text-gray-600'>
-                      Shorts
-                    </span>
-                    <IoIosArrowForward className='text-gray-400 size-4' />
-                  </div>
-                  <div className='flex items-center justify-between'>
-                    <span className='font-dm text-sm text-gray-600'>
-                      Hoodies
-                    </span>
-                    <IoIosArrowForward className='text-gray-400 size-4' />
-                  </div>
-                </div>
-              </div>
-              <div className='py-5 border-b border-gray-200'>
-                <div className='flex items-center justify-between mb-5'>
-                  <h4 className='font-dm font-semibold'>Price</h4>
-                  <IoIosArrowDown className='size-4' />
-                </div>
-                <div className='relative h-1 bg-gray-200 rounded-full'>
-                  <div className='absolute left-0 right-0 h-1 bg-black rounded-full' />
-                  <span className='absolute left-0 -top-1.5 w-4 h-4 bg-black rounded-full' />
-                  <span className='absolute right-0 -top-1.5 w-4 h-4 bg-black rounded-full' />
-                </div>
-                <div className='flex justify-between mt-4'>
-                  <span className='font-dm text-xs text-gray-500'>$50</span>
-                  <span className='font-dm text-xs text-gray-500'>$500</span>
+                  {products.categories.map((category) => (
+                    <button
+                      key={category.value}
+                      onClick={() => handleCategory(category.value)}
+                      className='flex items-center justify-between text-left'
+                    >
+                      <span className='font-dm text-sm text-gray-600'>
+                        {category}
+                      </span>
+
+                      <IoIosArrowForward className='text-gray-400 size-4' />
+                    </button>
+                  ))}
                 </div>
               </div>
               <div className='py-5 border-b border-gray-200'>
