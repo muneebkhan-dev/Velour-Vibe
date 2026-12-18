@@ -11,7 +11,9 @@ const Shop = () => {
 
   const [selectedCategories, setSelectedCategories] = useState([]);
 
-  const categories = products.categories
+  const categories = [
+    ...new Set(products.map((product) => product.category)),
+  ]
 
   return (
     <>
@@ -26,14 +28,14 @@ const Shop = () => {
               </div>
               <div className='py-5 border-b border-gray-200'>
                 <div className='flex flex-col gap-4'>
-                  {products.categories.map((category) => (
+                  {categories.map((category) => (
                     <button
-                      key={category.value}
-                      onClick={() => handleCategory(category.value)}
+                      key={category}
+                      onClick={() => handleCategory(category)}
                       className='flex items-center justify-between text-left'
                     >
                       <span className='font-dm text-sm text-gray-600'>
-                        {category}
+                       
                       </span>
 
                       <IoIosArrowForward className='text-gray-400 size-4' />
