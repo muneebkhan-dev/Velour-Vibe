@@ -8,4 +8,13 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  build: {
+    sourcemap: false,
+  },
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 300,
+    },
+  },
 })

@@ -6,7 +6,7 @@ import OnSale from "./pages/OnSale"
 import MainLayout from "./Layout/MainLayout"
 import ProductDetails from "./pages/ProductDetails/ProductDetails"
 import Cart from "./pages/Cart"
-import Shop from "./pages/shop/shop"
+import Shop from "./pages/Shop/Shop"
 
 function App({ products = [] }) {
   return (
