@@ -8,7 +8,7 @@ const INITIAL_FILTERS = {
   categories: [],
   brands: [],
   minPrice: 0,
-  maxPrice: 1000,
+  maxPrice: 16000,
   warranty: "",
 }
 
@@ -69,26 +69,6 @@ const Shop = () => {
     })
   }
 
-  const handleMinPrice = (e) => {
-    setDraftFilters((prev) => {
-      const minPri = e.target.value
-      return {
-        ...prev,
-        minPrice: minPri
-      } 
-    })
-  }
-
-  const handleMaxPrice = (e) => {
-    setDraftFilters((prev) => {
-      const maxPri = e.target.value
-      return {
-        ...prev,
-        minPrice: maxPri
-      } 
-    })
-  }
- 
   const handleSelectAll = (e) => {
     setDraftFilters((prev) => ({
       ...prev,
@@ -101,8 +81,8 @@ const Shop = () => {
       ...draftFilters,
       categories: [...draftFilters.categories],
       brands: [...draftFilters.brands],
-      minPrice: [...draftFilters.minPrice],
-      maxPrice: [...draftFilters.maxPrice]
+      minPrice: draftFilters.minPrice,
+      maxPrice: draftFilters.maxPrice,
     })
   }
 
@@ -111,11 +91,15 @@ const Shop = () => {
       ...INITIAL_FILTERS,
       categories: [],
       brands: [],
+      minPrice: 0,
+      maxPrice: 16000,
     })
     setAppliedFilters({
       ...INITIAL_FILTERS,
       categories: [],
       brands: [],
+      minPrice: 0,
+      maxPrice: 16000,
     })
   }
 
@@ -131,6 +115,20 @@ const Shop = () => {
       if (
         appliedFilters.brands.length > 0 &&
         !appliedFilters.brands.includes(product.brand)
+      ) {
+        return false
+      }
+
+      if (
+        appliedFilters.minPrice > 0 &&
+        appliedFilters.minPrice > product.price
+      ) {
+        return false
+      }
+
+      if (
+        appliedFilters.maxPrice < 2000 &&
+        appliedFilters.maxPrice < product.price
       ) {
         return false
       }
@@ -269,8 +267,15 @@ const Shop = () => {
                         type='number'
                         min='0'
                         inputMode='numeric'
+                        value={draftFilters.minPrice}
                         placeholder='0'
-                        onChange={setDraftFilters}
+                        onChange={(e) => {
+                          const val = e.target.value
+                          setDraftFilters((prev) => ({
+                            ...prev,
+                            minPrice: val === "" ? "" : Number(val)
+                          }))
+                        }}
                         className='w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl pl-6 pr-2.5 py-2 font-dm text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-gray-900 focus:outline-none transition-colors'
                       />
                     </div>
@@ -292,8 +297,15 @@ const Shop = () => {
                         type='number'
                         min='0'
                         inputMode='numeric'
-                        placeholder='1000'
-                        onChange={handleMaxPrice}
+                        placeholder='16000'
+                        value={draftFilters.maxPrice}
+                        onChange={(e) => {
+                          const val = e.target.value
+                          setDraftFilters((prev) => ({
+                            ...prev,
+                            maxPrice: val === "" ? "" : Number(val)
+                          }))
+                        }}
                         className='w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl pl-6 pr-2.5 py-2 font-dm text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-gray-900 focus:outline-none transition-colors'
                       />
                     </div>
