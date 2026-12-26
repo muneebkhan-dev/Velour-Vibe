@@ -69,6 +69,26 @@ const Shop = () => {
     })
   }
 
+  const parseWarrantyMonths = (text) => {
+  if (!text) return null
+  const normalized = String(text).toLowerCase().trim()
+
+  if (
+    normalized.includes("no warranty") ||
+    normalized === "none" ||
+    normalized === "0"
+  ) {
+    return 0
+  }
+
+  const match = normalized.match(/(\d+)\s*(year|yr|yrs|month|mo|mos)/)
+  if (!match) return null
+
+  const value = Number(match[1])
+  const unit = match[2]
+
+  return unit.startsWith("y") || unit.startsWith("yr") ? value * 12 : value
+}
   const handleSelectAll = (e) => {
     setDraftFilters((prev) => ({
       ...prev,
@@ -83,6 +103,7 @@ const Shop = () => {
       brands: [...draftFilters.brands],
       minPrice: draftFilters.minPrice,
       maxPrice: draftFilters.maxPrice,
+      warranty: draftFilters.warranty
     })
   }
 
@@ -93,6 +114,7 @@ const Shop = () => {
       brands: [],
       minPrice: 0,
       maxPrice: 16000,
+      warranty: ""
     })
     setAppliedFilters({
       ...INITIAL_FILTERS,
@@ -132,6 +154,25 @@ const Shop = () => {
       ) {
         return false
       }
+
+      if (appliedFilters.warranty) {
+      const months = parseWarrantyMonths(
+        product.warrantyInformation ?? product.warranty
+      )
+
+      if (appliedFilters.warranty === "none") {
+        if (months !== 0) return false
+      } else {
+        const thresholdMap = {
+          "1m": 1,
+          "6m": 6,
+          "1y": 12,
+          "2y": 24,
+        }
+        const minMonths = thresholdMap[appliedFilters.warranty]
+        if (months === null || months < minMonths) return false
+      }
+    }
 
       return true
     })
@@ -273,7 +314,7 @@ const Shop = () => {
                           const val = e.target.value
                           setDraftFilters((prev) => ({
                             ...prev,
-                            minPrice: val === "" ? "" : Number(val)
+                            minPrice: val === "" ? "" : Number(val),
                           }))
                         }}
                         className='w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl pl-6 pr-2.5 py-2 font-dm text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-gray-900 focus:outline-none transition-colors'
@@ -303,7 +344,7 @@ const Shop = () => {
                           const val = e.target.value
                           setDraftFilters((prev) => ({
                             ...prev,
-                            maxPrice: val === "" ? "" : Number(val)
+                            maxPrice: val === "" ? "" : Number(val),
                           }))
                         }}
                         className='w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl pl-6 pr-2.5 py-2 font-dm text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-gray-900 focus:outline-none transition-colors'
@@ -313,77 +354,53 @@ const Shop = () => {
                 </div>
               </div>
 
-              <div className='py-5 border-b border-gray-200'>
-                <div className='flex items-center justify-between mb-4'>
-                  <h4 className='font-dm font-semibold'>Colors</h4>
-                  <IoIosArrowDown className='size-4' />
-                </div>
-                <div className='grid grid-cols-7 gap-3'>
-                  {[
-                    "#00C12B",
-                    "#F50606",
-                    "#F5DD06",
-                    "#F57906",
-                    "#06CAF5",
-                    "#063AF5",
-                    "#7D06F5",
-                    "#F506A4",
-                    "#FFFFFF",
-                    "#000000",
-                  ].map((color, index) => (
-                    <button
-                      key={index}
-                      type='button'
-                      style={{ backgroundColor: color }}
-                      className='w-5 h-5 rounded-full border border-gray-200'
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <div className='py-5 border-b border-gray-200'>
-                <div className='flex items-center justify-between mb-4'>
-                  <h4 className='font-dm font-semibold'>Size</h4>
-                  <IoIosArrowDown className='size-4' />
-                </div>
-                <div className='flex flex-wrap gap-2'>
-                  {[
-                    "XX-Small",
-                    "X-Small",
-                    "Small",
-                    "Medium",
-                    "Large",
-                    "X-Large",
-                    "XX-Large",
-                  ].map((size) => (
-                    <button
-                      key={size}
-                      type='button'
-                      className='font-dm text-xs text-gray-500 bg-gray-100 px-3 py-2 rounded-full'
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div className='py-5'>
-                <div className='flex items-center justify-between mb-4'>
-                  <h4 className='font-dm font-semibold'>Dress Style</h4>
-                  <IoIosArrowDown className='size-4' />
+                <div className='flex items-center justify-between mb-3.5'>
+                  <h4 className='font-dm font-semibold'>Warranty</h4>
+                  <IoIosArrowDown className='size-4 text-gray-500' />
                 </div>
-                <div className='flex flex-col gap-4'>
-                  {["Casual", "Formal", "Party", "Gym"].map((style) => (
-                    <div
-                      key={style}
-                      className='flex items-center justify-between'
-                    >
-                      <span className='font-dm text-sm text-gray-500'>
-                        {style}
-                      </span>
-                      <IoIosArrowForward className='size-4 text-gray-400' />
-                    </div>
-                  ))}
+
+                <div
+                  role='radiogroup'
+                  aria-label='Warranty duration'
+                  className='flex flex-wrap gap-2'
+                >
+                  {[
+                    { value: "", label: "Any" },
+                    { value: "none", label: "No Warranty" },
+                    { value: "1m", label: "1 Month+" },
+                    { value: "6m", label: "6 Months+" },
+                    { value: "1y", label: "1 Year+" },
+                    { value: "2y", label: "2 Years+" },
+                  ].map((option) => {
+                    const inputId = `warranty-${option.value || "any"}`
+
+                    return (
+                      <label
+                        key={inputId}
+                        htmlFor={inputId}
+                        className='relative cursor-pointer select-none'
+                      >
+                        <input
+                          id={inputId}
+                          type='radio'
+                          name='warranty'
+                          value={option.value}
+                          checked={draftFilters.warranty === option.value}
+                          onChange={(e) =>
+                            setDraftFilters((prev) => ({
+                              ...prev,
+                              warranty: e.target.value,
+                            }))
+                          }
+                          className='peer sr-only'
+                        />
+                        <span className='inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 font-dm text-xs font-medium text-gray-700 transition-colors hover:border-gray-400 hover:bg-gray-100 peer-checked:border-gray-900 peer-checked:bg-gray-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gray-900 peer-focus-visible:ring-offset-1'>
+                          {option.label}
+                        </span>
+                      </label>
+                    )
+                  })}
                 </div>
               </div>
 
