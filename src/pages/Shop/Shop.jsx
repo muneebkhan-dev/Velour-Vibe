@@ -12,11 +12,43 @@ const INITIAL_FILTERS = {
   warranty: "",
 }
 
+const SORT_OPTIONS = [
+  { value: "featured", label: "Featured" },
+  { value: "popular", label: "Most Popular" },
+  { value: "price-desc", label: "Price: High to Low" },
+  { value: "price-asc", label: "Price: Low to High" },
+]
+
 const Shop = () => {
   const { products, loading, error } = useProducts()
   const [draftFilters, setDraftFilters] = useState(INITIAL_FILTERS)
   const [appliedFilters, setAppliedFilters] = useState(INITIAL_FILTERS)
+  const [isSortOpen, setIsSortOpen] = useState(false)
+  const [selectedSortLabel, setSelectedSortLabel] = useState("popular")
   const selectAllRef = useRef(null)
+  const sortRef = useRef(null)
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (sortRef.current && !sortRef.current.contains(event.target)) {
+        setIsSortOpen(false)
+      }
+    }
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsSortOpen(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick)
+    document.addEventListener("keydown", handleEscape)
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick)
+      document.removeEventListener("keydown", handleEscape)
+    }
+  }, [])
 
   const categories = useMemo(
     () => [
@@ -70,25 +102,25 @@ const Shop = () => {
   }
 
   const parseWarrantyMonths = (text) => {
-  if (!text) return null
-  const normalized = String(text).toLowerCase().trim()
+    if (!text) return null
+    const normalized = String(text).toLowerCase().trim()
 
-  if (
-    normalized.includes("no warranty") ||
-    normalized === "none" ||
-    normalized === "0"
-  ) {
-    return 0
+    if (
+      normalized.includes("no warranty") ||
+      normalized === "none" ||
+      normalized === "0"
+    ) {
+      return 0
+    }
+
+    const match = normalized.match(/(\d+)\s*(year|yr|yrs|month|mo|mos)/)
+    if (!match) return null
+
+    const value = Number(match[1])
+    const unit = match[2]
+
+    return unit.startsWith("y") || unit.startsWith("yr") ? value * 12 : value
   }
-
-  const match = normalized.match(/(\d+)\s*(year|yr|yrs|month|mo|mos)/)
-  if (!match) return null
-
-  const value = Number(match[1])
-  const unit = match[2]
-
-  return unit.startsWith("y") || unit.startsWith("yr") ? value * 12 : value
-}
   const handleSelectAll = (e) => {
     setDraftFilters((prev) => ({
       ...prev,
@@ -103,7 +135,7 @@ const Shop = () => {
       brands: [...draftFilters.brands],
       minPrice: draftFilters.minPrice,
       maxPrice: draftFilters.maxPrice,
-      warranty: draftFilters.warranty
+      warranty: draftFilters.warranty,
     })
   }
 
@@ -114,7 +146,7 @@ const Shop = () => {
       brands: [],
       minPrice: 0,
       maxPrice: 16000,
-      warranty: ""
+      warranty: "",
     })
     setAppliedFilters({
       ...INITIAL_FILTERS,
@@ -156,27 +188,32 @@ const Shop = () => {
       }
 
       if (appliedFilters.warranty) {
-      const months = parseWarrantyMonths(
-        product.warrantyInformation ?? product.warranty
-      )
+        const months = parseWarrantyMonths(
+          product.warrantyInformation ?? product.warranty,
+        )
 
-      if (appliedFilters.warranty === "none") {
-        if (months !== 0) return false
-      } else {
-        const thresholdMap = {
-          "1m": 1,
-          "6m": 6,
-          "1y": 12,
-          "2y": 24,
+        if (appliedFilters.warranty === "none") {
+          if (months !== 0) return false
+        } else {
+          const thresholdMap = {
+            "1m": 1,
+            "6m": 6,
+            "1y": 12,
+            "2y": 24,
+          }
+          const minMonths = thresholdMap[appliedFilters.warranty]
+          if (months === null || months < minMonths) return false
         }
-        const minMonths = thresholdMap[appliedFilters.warranty]
-        if (months === null || months < minMonths) return false
       }
-    }
 
       return true
     })
   }, [products, appliedFilters])
+
+
+  const sortedProducts = useMemo(() => {
+
+  })
 
   const headingText =
     appliedFilters.categories.length === 1
@@ -425,17 +462,66 @@ const Shop = () => {
                   </span>
                 </div>
 
-                <div className='flex items-center gap-2'>
-                  <span className='font-dm text-sm text-gray-400'>
+                <div
+                  ref={sortRef}
+                  className='relative flex items-center gap-2 shrink-0'
+                >
+                  <span className='font-dm text-sm text-gray-400 whitespace-nowrap'>
                     Sort by:
                   </span>
+
                   <button
                     type='button'
-                    className='flex items-center gap-2 font-dm text-sm'
+                    aria-haspopup='listbox'
+                    aria-expanded={isSortOpen}
+                    onClick={() => setIsSortOpen((prev) => !prev)}
+                    className='flex items-center justify-between gap-2.5 rounded-full border border-gray-200 bg-white px-3.5 py-2 font-dm text-sm font-medium text-gray-900 shadow-2xs transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1 cursor-pointer whitespace-nowrap'
                   >
-                    Most Popular
-                    <IoIosArrowDown className='size-4' />
+                  
+                    <span>{ 
+                    {const activeOption = SORT_OPTIONS.find((opt) => opt.value === sortedProducts)}
+                     }</span>
+                    <IoIosArrowDown
+                      className={`size-4 text-gray-500 transition-transform duration-200 ${
+                        isSortOpen ? "rotate-180" : ""
+                      }`}
+                    />
                   </button>
+
+                  {isSortOpen && (
+                    <div
+                      role='listbox'
+                      aria-label='Sort products by'
+                      className='absolute right-0 top-full z-30 mt-2 w-48 sm:w-52 rounded-2xl border border-gray-200 bg-white p-1.5 shadow-lg'
+                    >
+                      {SORT_OPTIONS.map((option) => {
+                        const isSelected = selectedSortLabel === option.label
+
+                        return (
+                          <button
+                            key={option.value}
+                            type='button'
+                            role='option'
+                            aria-selected={isSelected}
+                            onClick={() => {
+                              setSelectedSortLabel(option.value)
+                              setIsSortOpen(false)
+                            }}
+                            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left font-dm text-sm transition-colors cursor-pointer ${
+                              isSelected
+                                ? "bg-gray-900 font-medium text-white"
+                                : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                            }`}
+                          >
+                            <span>{option.label}</span>
+                            {isSelected && (
+                              <span className='h-1.5 w-1.5 rounded-full bg-white' />
+                            )}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
 
