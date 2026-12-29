@@ -24,6 +24,7 @@ const Shop = () => {
   const [draftFilters, setDraftFilters] = useState(INITIAL_FILTERS)
   const [appliedFilters, setAppliedFilters] = useState(INITIAL_FILTERS)
   const [isSortOpen, setIsSortOpen] = useState(false)
+  const [currentPage, setCurrentPage] = useState(1)
   const [selectedSortLabel, setSelectedSortLabel] = useState("featured")
   const selectAllRef = useRef(null)
   const sortRef = useRef(null)
@@ -137,6 +138,7 @@ const Shop = () => {
       maxPrice: draftFilters.maxPrice,
       warranty: draftFilters.warranty,
     })
+    setCurrentPage(1)
   }
 
   const handleClearFilters = () => {
@@ -155,6 +157,7 @@ const Shop = () => {
       minPrice: 0,
       maxPrice: 16000,
     })
+    setCurrentPage(1)
   }
 
   const filteredProducts = useMemo(() => {
@@ -228,6 +231,15 @@ const Shop = () => {
   const activeOption = SORT_OPTIONS.find(
     (opt) => opt.value === selectedSortLabel,
   )
+
+  const itemsPerPage = 9
+
+  const totalPages = Math.ceil(sortedProducts.length / itemsPerPage)
+
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage
+    return sortedProducts.slice(startIndex, startIndex + itemsPerPage)
+  }, [sortedProducts, currentPage])
 
   const headingText =
     appliedFilters.categories.length === 1
@@ -560,45 +572,57 @@ const Shop = () => {
                 </div>
               )}
 
-              <div className='flex items-center justify-between border-t border-gray-200 mt-10 pt-5'>
+              <div
+                aria-label='Pagination'
+                className='mt-10 flex items-center justify-between gap-3 border-t border-gray-200 pt-6'
+              >
                 <button
                   type='button'
-                  className='flex items-center gap-2 border border-gray-200 rounded-full py-2 px-4 font-dm text-sm'
+                  className='inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-2 font-dm text-sm font-medium text-gray-700 shadow-2xs transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1 cursor-pointer'
                 >
-                  ←<span className='hidden sm:block'>Previous</span>
+                  <span aria-hidden='true'>←</span>
+                  <span className='hidden sm:inline'>Previous</span>
                 </button>
-                <div className='flex items-center gap-2'>
+
+                <div className='flex items-center gap-1 sm:gap-1.5'>
                   <button
                     type='button'
-                    className='w-8 h-8 rounded-lg bg-gray-100 font-dm text-sm'
+                    aria-current='page'
+                    className='flex h-9 w-9 items-center justify-center rounded-xl bg-gray-900 font-dm text-sm font-medium text-white shadow-2xs transition-colors cursor-pointer'
                   >
                     1
                   </button>
                   <button
                     type='button'
-                    className='w-8 h-8 font-dm text-sm text-gray-500'
+                    className='flex h-9 w-9 items-center justify-center rounded-xl font-dm text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 cursor-pointer'
                   >
                     2
                   </button>
                   <button
                     type='button'
-                    className='w-8 h-8 font-dm text-sm text-gray-500'
+                    className='flex h-9 w-9 items-center justify-center rounded-xl font-dm text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 cursor-pointer'
                   >
                     3
                   </button>
-                  <span className='text-gray-400'>...</span>
+
+                  <span className='flex h-9 w-7 select-none items-center justify-center font-dm text-sm text-gray-400'>
+                    …
+                  </span>
+
                   <button
                     type='button'
-                    className='w-8 h-8 font-dm text-sm text-gray-500'
+                    className='flex h-9 w-9 items-center justify-center rounded-xl font-dm text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 cursor-pointer'
                   >
                     10
                   </button>
                 </div>
+
                 <button
                   type='button'
-                  className='flex items-center gap-2 border border-gray-200 rounded-full py-2 px-4 font-dm text-sm'
+                  className='inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-2 font-dm text-sm font-medium text-gray-700 shadow-2xs transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1 cursor-pointer'
                 >
-                  <span className='hidden sm:block'>Next</span>→
+                  <span className='hidden sm:inline'>Next</span>
+                  <span aria-hidden='true'>→</span>
                 </button>
               </div>
             </div>
