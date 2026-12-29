@@ -24,7 +24,7 @@ const Shop = () => {
   const [draftFilters, setDraftFilters] = useState(INITIAL_FILTERS)
   const [appliedFilters, setAppliedFilters] = useState(INITIAL_FILTERS)
   const [isSortOpen, setIsSortOpen] = useState(false)
-  const [selectedSortLabel, setSelectedSortLabel] = useState("popular")
+  const [selectedSortLabel, setSelectedSortLabel] = useState("featured")
   const selectAllRef = useRef(null)
   const sortRef = useRef(null)
 
@@ -210,10 +210,24 @@ const Shop = () => {
     })
   }, [products, appliedFilters])
 
-
   const sortedProducts = useMemo(() => {
+    const copy = [...filteredProducts]
 
-  })
+    switch (selectedSortLabel) {
+      case "popular":
+        return copy.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
+      case "price-desc":
+        return copy.sort((a, b) => Number(b.price) - Number(a.price))
+      case "price-asc":
+        return copy.sort((a, b) => Number(a.price) - Number(b.price))
+      case "featured":
+      default:
+        return copy
+    }
+  }, [filteredProducts, selectedSortLabel])
+  const activeOption = SORT_OPTIONS.find(
+    (opt) => opt.value === selectedSortLabel,
+  )
 
   const headingText =
     appliedFilters.categories.length === 1
@@ -477,10 +491,7 @@ const Shop = () => {
                     onClick={() => setIsSortOpen((prev) => !prev)}
                     className='flex items-center justify-between gap-2.5 rounded-full border border-gray-200 bg-white px-3.5 py-2 font-dm text-sm font-medium text-gray-900 shadow-2xs transition-colors hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-1 cursor-pointer whitespace-nowrap'
                   >
-                  
-                    <span>{ 
-                    {const activeOption = SORT_OPTIONS.find((opt) => opt.value === sortedProducts)}
-                     }</span>
+                    <span>{activeOption?.label ?? "Featured"}</span>
                     <IoIosArrowDown
                       className={`size-4 text-gray-500 transition-transform duration-200 ${
                         isSortOpen ? "rotate-180" : ""
@@ -495,7 +506,7 @@ const Shop = () => {
                       className='absolute right-0 top-full z-30 mt-2 w-48 sm:w-52 rounded-2xl border border-gray-200 bg-white p-1.5 shadow-lg'
                     >
                       {SORT_OPTIONS.map((option) => {
-                        const isSelected = selectedSortLabel === option.label
+                        const isSelected = selectedSortLabel === option.value
 
                         return (
                           <button
@@ -537,13 +548,13 @@ const Shop = () => {
                 </div>
               )}
 
-              {!loading && !error && filteredProducts.length === 0 ? (
+              {!loading && !error && sortedProducts.length === 0 ? (
                 <div className='text-center py-12 border border-dashed border-gray-200 rounded-2xl font-dm text-gray-500'>
                   Products Not Found.
                 </div>
               ) : (
                 <div className='grid grid-cols-1 min-[420px]:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-8'>
-                  {filteredProducts.map((product) => (
+                  {sortedProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
